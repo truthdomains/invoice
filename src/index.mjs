@@ -20,7 +20,7 @@ const invoices = [
   {
     number: 654,
     status: 'paid',
-    date_created: '2023/11/26',
+    date_created: '', // Leave blank for today or enter a date such as '2023-11-26'.
     items: [
       {
         description: 'domainname.com.au',
@@ -113,7 +113,7 @@ $date.addEventListener('mouseout', () => {
 });
 
 // Invoice Date
-$date.value = dateFormatter(invoices[showing_invoice_pos].date_created);
+$date.value = dateFormatter(invoices[showing_invoice_pos].date_created || new Date());
 
 // Invoice Items
 let invoice_items = '';
