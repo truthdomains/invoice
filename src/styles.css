@@ -162,6 +162,20 @@ tfoot tr {
 	}
 }
 
+#comments {
+	box-sizing: border-box;
+	width: 100%;
+	resize: vertical;
+	font: inherit;
+	border: 1px solid var(--color-border);
+	border-radius: 0.25em;
+	padding: 0.5em;
+}
+
+#print_comments {
+	display: none;
+}
+
 /* Controls */
 #controls {
 	position: absolute;
@@ -197,9 +211,15 @@ tfoot tr {
 }
 
 @media print {
+	#comments,
 	#controls,
 	iframe {
 		display: none;
+	}
+	#print_comments:not(:empty) {
+		display: block;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
 	}
 	input {
 		outline: 0;
