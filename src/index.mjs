@@ -21,6 +21,7 @@ const invoices = [
     number: 654,
     status: 'paid',
     date_created: '2023/11/26',
+    comments: '',
     items: [
       {
         description: 'domainname.com.au',
@@ -179,3 +180,12 @@ $invoice_items.addEventListener('focusout', (e) => {
 
 // Invoice Total
 document.getElementById('invoice_total').innerHTML = `${config.currency.symbol}${priceFormatter(invoice_total)}`;
+
+// Invoice Comments
+const $comments = document.getElementById('comments');
+$comments.value = invoices[showing_invoice_pos].comments ?? '';
+
+// Print the full text even when the textarea has been scrolled.
+window.addEventListener('beforeprint', () => {
+  document.getElementById('print_comments').textContent = $comments.value;
+});
